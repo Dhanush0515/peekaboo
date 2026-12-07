@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Peekaboo | Prototype</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud">
+      <strong>PEEKABOO</strong><small>Peekaboo Academy · Solo practice</small
+      ><span id="mode">HIDER · TPP</span
+      ><span id="status"
+        >WASD · Shift sprint · Space jump · C crouch · V view</span
+      >
+      <label>Stamina <meter id="stamina" min="0" max="8" value="8"></meter></label><small id="rest" hidden>Release sprint to recover</small>
+      <span id="prompt"></span>
+    </div>
+    <div id="cross">+</div>
+    <div id="start">
+      <h1>Peekaboo</h1>
+      <p>Try the classroom doors and blue lockers at either wing.</p>
+      <label>Graphics quality
+            <select id="graphicsPreset">
+              <option value="low">Low</option><option value="medium">Medium · Recommended</option><option value="high">High</option>
+            </select>
+          </label>
+          <label class="switch"><input id="reduceEffects" type="checkbox"> Reduce decorative effects</label>
+      <button id="play" disabled>Play as hider</button
+      ><button id="seek" disabled>Play as seeker</button
+      ><output id="artLoad" role="status"></output>
+      <button id="retryArt" type="button" hidden>Retry character download</button>
+      <small>Solo movement practice</small>
+    </div>
+    <div id="touch">
+      <div id="stick"><div id="knob"></div></div>
+      <div id="look"></div>
+      <div id="actions">
+        <button id="use" hidden>Use</button>
+        <button data-key="ShiftLeft">Run</button
+        ><button data-key="Space">Jump</button
+        ><button data-toggle="crouch">Crouch</button
+        ><button data-toggle="view">View</button>
+      </div>
+    </div>
+    <div id="rotate">
+      Rotate your phone to landscape for the best experience.
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

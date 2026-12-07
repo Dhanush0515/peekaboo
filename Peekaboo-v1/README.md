@@ -1,0 +1,5 @@
+# Peekaboo v1.0 on Render
+
+Extract into the root of a Git repository. In Render select New → Blueprint, connect the repository, and deploy render.yaml. Use one Free Node Web Service. Build with npm ci --include=dev && npm run build && npm prune --omit=dev and start with npm start. NODE_VERSION=24 and NODE_ENV=production are set by the Blueprint. Leave PORT to Render. Health check: /v07/index.html. Open /v07/ on the assigned HTTPS hostname. Socket.IO uses /v07/socket.io. A custom domain requires PEEKABOO_PUBLIC_ORIGIN set to its exact HTTPS origin; Render supplies RENDER_EXTERNAL_URL for its default domain.
+
+For cross-network voice set VOICE_STUN_URLS and VOICE_TURN_URLS to comma-separated STUN and TURN URLs from your provider, and VOICE_TURN_SECRET to its coturn-compatible shared authentication secret. Supply the secret through Render Environment. Provide UDP and TCP/TLS relay options. Rooms are in memory and end when the service restarts; free instances may sleep. TURN bandwidth may cost extra.

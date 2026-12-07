@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>Peekaboo Academy · Private rooms</title>
+    <link rel="stylesheet" href="./src/room.css" />
+  </head>
+  <body>
+    <div id="court"></div>
+    <main id="entry">
+      <form id="entryForm" class="card">
+        <small>PRIVATE ROOMS</small>
+        <h1>Peekaboo<span>Academy</span></h1>
+        <label
+          >Guest name<input
+            id="guest"
+            maxlength="20"
+            required
+            autocomplete="nickname"
+        /></label>
+        <button id="create" disabled>Create room</button>
+        <label
+          >Room code<input
+            id="code"
+            maxlength="6"
+            autocomplete="off"
+            autocapitalize="characters"
+            placeholder="Six letters"
+        /></label>
+        <button id="join" disabled>Join room</button
+        ><output id="message" role="status"></output
+        ><button id="retryArt" type="button" hidden>Retry character download</button>
+        <a href="./solo.html">Play solo on campus</a>
+      </form>
+    </main>
+    <section id="room" hidden>
+      <details class="card" open>
+        <summary>Room <b id="roomCode"></b></summary>
+        <div id="panel">
+          <span id="help"></span>
+          <button id="copy">Copy code</button>
+          <ul id="people"></ul>
+          <label class="switch"><input id="footstepSound" type="checkbox" checked> Footstep sound</label>
+          <label>Graphics quality
+            <select id="graphicsPreset">
+              <option value="low">Low</option><option value="medium">Medium · Recommended</option><option value="high">High</option>
+            </select>
+          </label>
+          <label class="switch"><input id="reduceEffects" type="checkbox"> Reduce decorative effects</label>
+          <label>Look sensitivity<input id="sensitivity" type="range" min="50" max="180" value="100" step="5"></label>
+          <fieldset id="voiceSettings"><legend>Team voice</legend>
+            <button type="button" id="voiceJoin">Enable voice</button>
+            <label>Microphone mode <select id="voiceMode"><option value="ptt">Push to talk (T)</option><option value="open">Open mic</option></select></label>
+            <label><input id="voiceMute" type="checkbox"> Mute microphone</label>
+            <label><input id="voiceDeafen" type="checkbox"> Mute incoming voice</label>
+            <label>Voice volume <input id="voiceVolume" type="range" min="0" max="100" value="100"></label>
+            <button type="button" id="retryVoice" hidden>Retry voice connection</button>
+            <button type="button" id="resumeAudio" hidden>Resume voice audio</button>
+            <div id="voicePeers"></div><div id="voiceModerate"></div><div id="voiceAudio" hidden></div>
+          </fieldset>
+          <button id="lockMouse" type="button" hidden>Lock mouse to aim</button>
+          <label id="ballot"
+            >Map vote<select id="vote">
+              <option value="" disabled>Choose a map</option>
+              <option value="academy">Peekaboo Academy</option>
+              <option value="courtyard">Classic Courtyard</option></select
+            ><small id="tally"></small
+          ></label>
+          <label id="setting">Seekers<select id="count"></select></label>
+          <div id="timing">
+            <label
+              >Hide time<select id="hide">
+                <option value="3">3 seconds</option>
+                <option value="15">15 seconds</option>
+                <option value="30" selected>30 seconds</option>
+                <option value="60">1 minute</option>
+              </select></label
+            >
+            <label
+              >Seek time<select id="seekTime">
+                <option value="10">10 seconds</option>
+                <option value="60">1 minute</option>
+                <option value="180">3 minutes</option>
+                <option value="480" selected>8 minutes</option>
+              </select></label
+            >
+            <label
+              >Rounds<select id="rounds">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>5</option>
+              </select></label
+            >
+          </div>
+          <section id="scores" hidden></section>
+          <button id="next" hidden>Next round</button>
+          <button id="ready">Ready</button
+          ><button id="startRound">Start match</button>
+          <button id="back">Return to lobby</button
+          ><button id="leave">Leave room</button>
+        </div>
+      </details>
+      <canvas
+        id="minimap"
+        width="164"
+        height="164"
+        aria-label="Minimap. The white arrow is you. Blue dots mark teammates on your floor, blue rings mark teammates on another floor, and the gold ring marks jail."
+        hidden
+      ></canvas>
+      <strong id="clock" aria-label="Round timer"></strong>
+      <div id="info">
+        <strong id="zone"></strong><span id="context"></span><b id="role"></b
+        ><span id="jailInfo"></span
+        ><span id="ability"></span><span id="points"></span
+        ><span id="guardInfo"></span><span id="health"></span
+        ><span id="hint"></span><span id="result"></span
+        ><span id="feedback" role="status"></span
+        ><meter id="energy" aria-label="Sprint stamina"></meter
+        ><span id="connection" role="status"></span>
+        <span id="micState" role="status">Mic off</span><button id="talk" hidden>Hold to talk</button>
+      </div>
+    </section>
+    <div id="statusWash" aria-hidden="true"></div>
+    <div id="orientation">Rotate your device to landscape to play</div>
+    <div id="slit" hidden></div>
+    <div id="reticle" hidden aria-hidden="true">+</div>
+    <div id="touch" hidden>
+      <div id="stick" aria-label="Movement joystick"><i></i></div>
+      <div id="actions">
+        <div id="melee" hidden>
+          <button id="punch">Punch</button><button id="kick">Kick</button
+          ><button id="block">Block</button><button id="dodge">Dodge</button>
+        </div>
+        <button id="use" hidden>Use</button
+        ><button id="freeze" hidden>Freeze</button
+        ><button id="fire" hidden>Tag</button><button id="run">Run</button
+        ><button id="jump">Jump</button><button id="duck">Crouch</button
+        ><button id="view">View</button>
+      </div>
+    </div>
+    <script type="module" src="./src/room.js"></script>
+  </body>
+</html>

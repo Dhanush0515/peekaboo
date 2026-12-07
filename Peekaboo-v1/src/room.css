@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px system-ui,
+    sans-serif;
+  color: #173734;
+  background: #b9dce7;
+}
+canvas {
+  display: block;
+  touch-action: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #a9c3b5;
+}
+button {
+  background: #245951;
+  color: white;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+}
+button[aria-pressed="true"] {
+  background: #ad642f;
+}
+input {
+  width: 100%;
+  background: #fff;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+#entry {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #122d3655;
+  overflow: auto;
+  padding: 12px;
+}
+.card,
+#info {
+  background: #fcf8edee;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #253a3726;
+}
+form {
+  width: min(320px, 100%);
+  display: grid;
+  gap: 0.6rem;
+}
+small {
+  letter-spacing: 0.16em;
+  font-weight: bold;
+}
+h1 {
+  font-size: 1.7rem;
+  margin: 0;
+}
+a {
+  color: #245951;
+}
+output:empty {
+  display: none;
+}
+#code {
+  text-transform: uppercase;
+}
+#room {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: 12px;
+}
+details {
+  width: max-content;
+  max-width: 47vw;
+  max-height: 55dvh;
+  overflow: auto;
+  pointer-events: auto;
+}
+summary {
+  cursor: pointer;
+}
+#roomCode {
+  letter-spacing: 0.1em;
+}
+#panel {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+#info {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  gap: 4px;
+  max-width: 47vw;
+  font-size: 0.78rem;
+}
+#connection:empty {
+  display: none;
+}
+#touch {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#stick,
+#actions {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  pointer-events: auto;
+  touch-action: none;
+}
+#stick {
+  left: max(16px, env(safe-area-inset-left));
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #27473f66;
+  display: grid;
+  place-items: center;
+}
+#stick i {
+  background: #fff9;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+#actions {
+  right: max(12px, env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+#actions button {
+  min-height: 44px;
+}
+meter {
+  width: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-height: 520px) {
+  form.card {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  form.card small,
+  form.card h1,
+  form.card a,
+  form.card output {
+    grid-column: 1/-1;
+  }
+  form.card {
+    width: min(520px, 100%);
+  }
+}
+
+#timing {
+  display: grid;
+  gap: 4px;
+}
+#reticle {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-shadow: 0 0 3px #133;
+  font-size: 24px;
+  pointer-events: none;
+}
+#feedback:empty,
+#result:empty,
+#hint:empty,
+#clock:empty,
+#health:empty {
+  display: none;
+}
+
+#melee {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(50px, 1fr));
+  gap: 4px;
+}
+#melee button {
+  background: #724a37;
+}
+#melee button[aria-pressed="true"] {
+  background: #35776f;
+}
+#guardInfo:empty,
+#jailInfo:empty {
+  display: none;
+}
+
+#minimap {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  width: 108px;
+  height: 108px;
+  border: 2px solid #f2ead9;
+  border-radius: 8px;
+}
+#scores {
+  max-width: 28em;
+  font-size: 0.86rem;
+}
+#scores p {
+  margin: 0.3rem 0;
+}
+#scores table {
+  border-collapse: collapse;
+  width: 100%;
+}
+#scores td,
+#scores th {
+  text-align: left;
+  padding: 0.22em 0.36em;
+  border-bottom: 1px solid #bcc8bc;
+}
+#ability:empty,
+#points:empty {
+  display: none;
+}
+@media (pointer: coarse) {
+  #minimap {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 74px;
+    height: 74px;
+    bottom: 8px;
+  }
+}
+
+#zone {
+  color: #206d63;
+}
+#context {
+  font-weight: 650;
+  color: #875423;
+}
+#context:empty {
+  display: none;
+}
+#slit {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 35, 43, 0.94) 32%,
+    transparent 33%,
+    transparent 64%,
+    rgba(17, 35, 43, 0.94) 65%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+#room,
+#touch {
+  z-index: 1;
+}
+#tally {
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* Cream enamel, ink-blue controls and the plum accent from the school crest. */
+:root{--ink:#202a40;--panel:#202a40ed;--milk:#fff2d5;--honey:#f1bd68;--plum:#66427c}
+body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+button,input,select{border-radius:10px}button{font-weight:650}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f1b35b;outline-offset:3px}
+#entry{place-items:center start;padding-left:clamp(18px,8vw,110px);background:linear-gradient(90deg,#2933498c,transparent 75%)}
+#entryForm{background:#fff6e7f5;border:1px solid #fff8e8;width:min(360px,100%);padding:23px 26px;gap:.65rem;box-shadow:0 16px 44px #30394b36;color:var(--ink);border-radius:20px}
+#entryForm small{color:var(--plum);font-size:.66rem}
+#entryForm h1{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:1000;letter-spacing:-.065em;font-size:clamp(2.5rem,4vw,3.8rem);line-height:.96;color:var(--plum);margin-bottom:8px}
+#entryForm h1 span{display:block;font-size:.46em;color:var(--ink);letter-spacing:-.025em}
+#entryForm input{border-color:#c4b6a5;background:#fffdfa;color:var(--ink)}
+#create,#ready,#startRound{background:var(--plum);border-color:var(--plum)}
+#join{background:var(--ink);border-color:var(--ink)}
+#entryForm a{font-weight:650;font-size:.88rem;color:#4b6364;text-underline-offset:3px}
+#room{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+#room details,#info,#clock{color:#fff7e3;background:var(--panel);border:1px solid #fff0cb63;box-shadow:0 3px 10px #24334c35}
+#room details{border-radius:15px;padding:9px 13px;max-height:65dvh;position:relative;z-index:2}
+#panel{padding:4px;max-width:20rem;gap:7px}
+#panel button,#panel select{font-size:.84rem}#panel .switch{display:flex;align-items:center;gap:8px}#panel input[type=checkbox]{width:auto;accent-color:var(--honey)}
+#roomCode{color:var(--honey)}#help{font-size:.76rem;color:#f2dec2;line-height:1.4}
+#clock{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);border-radius:24px;padding:7px 15px;font-size:clamp(.82rem,1.7vw,1.08rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+#info{border-radius:14px;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:9px 13px;gap:3px;max-width:min(29vw,260px);font-size:.77rem}
+#zone{color:var(--honey);font-size:.7rem;letter-spacing:.03em}
+#context,#guardInfo,#feedback{color:#ffe6a4;font-weight:700}
+#minimap{background:#1b303e;border:3px solid #fff2d5;border-radius:50%;box-shadow:0 2px 6px #25354566}
+#actions button{background:var(--panel);border:1px solid #fff1d7b5;border-radius:18px;color:#fff5dc;box-shadow:0 2px 5px #25354540}
+#actions #fire,#actions #freeze,#actions #use{background:var(--plum)}
+#statusWash{position:fixed;inset:0;pointer-events:none;z-index:0}
+.frozen #statusWash{box-shadow:inset 0 0 9vmin 2vmin #8edbeaab}
+.shielded #statusWash{box-shadow:inset 0 0 7vmin #c6a0eb66}
+.jail-alert #jailInfo{color:#ffd083}
+#orientation{display:none}
+@media(max-height:520px){#entry{place-items:center;padding:8px}#entryForm{width:min(520px,95%);padding:12px 18px;gap:6px}#entryForm h1{font-size:2.1rem}#entryForm h1 span{display:inline;margin-left:.3em}#room details{max-height:76dvh}#info{font-size:.68rem;padding:7px 10px}}
+@media(pointer:coarse) and (orientation:portrait){#orientation{display:block;position:fixed;z-index:5;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 12px;color:var(--milk);background:var(--panel);border-radius:14px;font-size:.8rem;pointer-events:none}}
+
+#voiceSettings{min-width:0;border:1px solid #80989c;border-radius:8px;display:grid;gap:5px}#voiceSettings label{display:flex;align-items:center;gap:5px}#voiceSettings input[type=range]{min-width:0;width:7em}#talk{pointer-events:auto;touch-action:none;user-select:none;min-height:44px}#talk[aria-pressed=true]{background:#235945;color:white}
+#voiceSettings input[type=checkbox]{width:auto;flex:none}
